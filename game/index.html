@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten Minutes Later — The Impossible Dioramas</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1122; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game {
+    width: min(100vw, calc(100vh * 1.6));
+    height: min(100vh, calc(100vw / 1.6));
+    display: block; touch-action: none; cursor: crosshair;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"
+  aria-label="Ten Minutes Later, the Impossible Dioramas: a spot the difference game. Each of 24 living dioramas is shown at its start minute and ten minutes later. Find the 12 impossible changes in each; natural ten-minute changes such as moving sun, lengthening shadows and a ticking clock are decoys. Click a difference, move the keyboard reticle with the arrow keys, switch panels with Tab, mark with Enter, press H for a hint and hold B for the Blink Comparator."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
